@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MENGHITUNG NILAI RAPORT 1-6</title>
+
+    <!-- ===================== CSS / DESAIN ===================== -->
+    <style>
+
+        /* Tampilan Background */
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            margin:0;
+            padding:0;
+            background: linear-gradient(135deg,#1e3c72,#2a5298);
+            color:white;
+        }
+
+        /* Container utama */
+        .container{
+            width:95%;
+            margin:auto;
+            padding:20px;
+        }
+
+        /* Judul */
+        h1{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        /* Tabel */
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            color:black;
+            border-radius:10px;
+            overflow:hidden;
+        }
+
+        th,td{
+            padding:10px;
+            text-align:center;
+            border:1px solid #ddd;
+        }
+
+        /* Header tabel */
+        th{
+            background:#2a5298;
+            color:white;
+        }
+
+        /* Input nilai */
+        input{
+            width:60px;
+            padding:5px;
+            text-align:center;
+        }
+
+        /* Tombol */
+        button{
+            margin-top:20px;
+            padding:12px 25px;
+            border:none;
+            font-size:16px;
+            border-radius:8px;
+            cursor:pointer;
+            background: linear-gradient(to right,#00c6ff,#0072ff);
+            color:white;
+        }
+
+        button:hover{
+            opacity:0.9;
+        }
+
+        /* Kotak hasil */
+        .hasil{
+            margin-top:20px;
+            background:white;
+            color:black;
+            padding:20px;
+            border-radius:10px;
+            text-align:center;
+        }
+
+    </style>
+</head>
+
+
+
+<body>
+
+<div class="container">
+
+    <!-- ===================== JUDUL ===================== -->
+    <h1>MENGHITUNG NILAI RAPORT</h1>
+
+
+    <!-- ===================== TABEL NILAI ===================== -->
+    <table>
+
+        <thead>
+            <tr>
+                <th>Mata Pelajaran</th>
+                <th>Semester 1</th>
+                <th>Semester 2</th>
+                <th>Semester 3</th>
+                <th>Semester 4</th>
+                <th>Semester 5</th>
+                <th>Semester 6</th>
+                <th>Rata-rata</th>
+            </tr>
+        </thead>
+
+        <tbody id="tabelNilai">
+        </tbody>
+
+    </table>
+
+
+    <!-- ===================== TOMBOL HITUNG ===================== -->
+    <center>
+        <button onclick="hitungRata()">Hitung Rata-rata Nilai</button>
+    </center>
+
+
+    <!-- ===================== HASIL ===================== -->
+    <div class="hasil">
+        <h3>Rata-rata Total Raport : <span id="rataTotal">-</span></h3>
+    </div>
+
+</div>
+
+
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+
+    /* Daftar Mata Pelajaran */
+
+    const mapel = [
+        "AGAMA",
+        "PPKN",
+        "PJOK",
+        "FISIKA",
+        "KIMIA",
+        "BIOLOGI",
+        "SEJARAH",
+        "EKONOMI",
+        "GEOGRAFI",
+        "SOSIOLOGI",
+        "SENI BUDAYA",
+        "INFORMATIKA",
+        "BAHASA INDONESIA",
+        "BAHASA INGGRIS",
+        "MATEMATIKA WAJIB",
+        "MATEMATIKA LANJUTAN"
+    ];
+
+
+    /* Membuat baris tabel otomatis */
+
+    let tabel = document.getElementById("tabelNilai");
+
+    mapel.forEach((namaMapel, i) => {
+
+        let row = `
+        <tr>
+
+            <td>${namaMapel}</td>
+
+            <td><input type="number" id="s1_${i}"></td>
+            <td><input type="number" id="s2_${i}"></td>
+            <td><input type="number" id="s3_${i}"></td>
+            <td><input type="number" id="s4_${i}"></td>
+            <td><input type="number" id="s5_${i}"></td>
+            <td><input type="number" id="s6_${i}"></td>
+
+            <td id="rata_${i}">-</td>
+
+        </tr>
+        `;
+
+        tabel.innerHTML += row;
+
+    });
+
+
+
+    /* Fungsi menghitung rata-rata */
+
+    function hitungRata(){
+
+        let totalSemua = 0;
+
+        mapel.forEach((m,i)=>{
+
+            let s1 = Number(document.getElementById(`s1_${i}`).value) || 0;
+            let s2 = Number(document.getElementById(`s2_${i}`).value) || 0;
+            let s3 = Number(document.getElementById(`s3_${i}`).value) || 0;
+            let s4 = Number(document.getElementById(`s4_${i}`).value) || 0;
+            let s5 = Number(document.getElementById(`s5_${i}`).value) || 0;
+            let s6 = Number(document.getElementById(`s6_${i}`).value) || 0;
+
+            /* Rumus rata-rata tiap mapel */
+
+            let rata = (s1 + s2 + s3 + s4 + s5 + s6) / 6;
+
+            document.getElementById(`rata_${i}`).innerText = rata.toFixed(2);
+
+            totalSemua += rata;
+
+        });
+
+        /* Rata-rata keseluruhan raport */
+
+        let rataTotal = totalSemua / mapel.length;
+
+        document.getElementById("rataTotal").innerText = rataTotal.toFixed(2);
+
+    }
+
+</script>
+
+
+</body>
+</html>
